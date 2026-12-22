@@ -73,3 +73,6 @@ Thumbs.db
 logs/
 *.log
 tmp/
+
+# The app's database
+/data/

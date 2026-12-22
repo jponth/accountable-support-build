@@ -1,0 +1,58 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.added {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: #c9f5e8;
+}
+
+.number {
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.textButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.dismiss {
+  display: grid;
+  margin-left: auto;
+  padding: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+}
+
+.dismiss:hover {
+  background: rgb(7 59 76 / 10%);
+}
+
+.panel {
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+.message {
+  margin: 0;
+  padding: 56px 24px 64px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.message p {
+  margin: 0 0 16px;
+}

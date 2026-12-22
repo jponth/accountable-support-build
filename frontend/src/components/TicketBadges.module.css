@@ -1,0 +1,58 @@
+.priority {
+  display: inline-block;
+  min-width: 66px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: var(--midnight);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.low {
+  background: #e2e9eb;
+}
+
+.normal {
+  background: #ffe6b3;
+}
+
+.high {
+  background: var(--coral);
+}
+
+.urgent {
+  background: var(--raspberry);
+  color: white;
+  font-weight: 700;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 50%;
+}
+
+.new {
+  background: var(--cerulean);
+}
+
+.open {
+  background: var(--sea-green);
+}
+
+.waiting {
+  background: var(--marigold);
+}
+
+.solved {
+  background: #9db0b7;
+}
