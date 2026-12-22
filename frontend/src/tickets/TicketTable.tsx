@@ -2,7 +2,9 @@ import { ArrowDown, ArrowUp } from "lucide-react";
 import type { Ticket } from "../api/tickets";
 import { Avatar } from "../components/Avatar";
 import { PriorityBadge, StatusLabel } from "../components/TicketBadges";
+import { TimeLeft } from "../components/TimeLeft";
 import { formatDateTime } from "../lib/dates";
+import { useNow } from "../lib/useNow";
 import styles from "./TicketTable.module.css";
 import type { Direction, SortColumn } from "./useTicketFilters";
 
@@ -12,6 +14,8 @@ const columns: { id: SortColumn; label: string }[] = [
   { id: "customer", label: "Customer" },
   { id: "priority", label: "Priority" },
   { id: "status", label: "Status" },
+  { id: "first_reply", label: "First reply" },
+  { id: "solve", label: "Solve" },
   { id: "assignee", label: "Assignee" },
   { id: "created_at", label: "Created" },
 ];
@@ -24,6 +28,7 @@ interface TicketTableProps {
 }
 
 export function TicketTable({ tickets, sort, direction, onSort }: TicketTableProps) {
+  const now = useNow();
   const Arrow = direction === "asc" ? ArrowUp : ArrowDown;
   return (
     <table className={styles.table}>
@@ -33,6 +38,7 @@ export function TicketTable({ tickets, sort, direction, onSort }: TicketTablePro
             <th
               key={id}
               scope="col"
+              className={id === "subject" ? styles.subject : undefined}
               aria-sort={sort !== id ? undefined : direction === "asc" ? "ascending" : "descending"}
             >
               <button type="button" onClick={() => onSort(id)}>
@@ -55,8 +61,14 @@ export function TicketTable({ tickets, sort, direction, onSort }: TicketTablePro
             <td>
               <PriorityBadge priority={ticket.priority} />
             </td>
-            <td>
+            <td className={styles.status}>
               <StatusLabel status={ticket.status} />
+            </td>
+            <td>
+              <TimeLeft target={ticket.sla.first_reply} now={now} />
+            </td>
+            <td>
+              <TimeLeft target={ticket.sla.solve} now={now} />
             </td>
             <td>
               {ticket.assignee ? (
@@ -68,7 +80,7 @@ export function TicketTable({ tickets, sort, direction, onSort }: TicketTablePro
                 <span className={styles.unassigned}>Unassigned</span>
               )}
             </td>
-            <td className={styles.created}>{formatDateTime(ticket.created_at)}</td>
+            <td className={styles.created}>{formatDateTime(ticket.created_at, now)}</td>
           </tr>
         ))}
       </tbody>

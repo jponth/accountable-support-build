@@ -1,4 +1,6 @@
 .table {
+  --cell-gap: 8px;
+
   width: 100%;
   border-collapse: collapse;
 }
@@ -17,7 +19,7 @@
   width: 100%;
   align-items: center;
   gap: 5px;
-  padding: 10px 12px;
+  padding: 10px var(--cell-gap);
   border: 0;
   background: none;
   color: var(--ink-soft);
@@ -36,7 +38,7 @@
 }
 
 .table td {
-  padding: 11px 12px;
+  padding: 11px var(--cell-gap);
   border-top: 1px solid var(--line);
 }
 
@@ -53,7 +55,19 @@
 .created {
   font-family: var(--font-mono);
   font-size: 12.5px;
+}
+
+.number {
   white-space: nowrap;
+}
+
+.created {
+  min-width: 82px;
+}
+
+/* A long status takes two lines until there's room for it. */
+.status > span {
+  white-space: normal;
 }
 
 .number,
@@ -68,6 +82,11 @@
   text-wrap: pretty;
 }
 
+/* Keeps the subject readable when the other columns are pressing on it. */
+.table th.subject {
+  min-width: 150px;
+}
+
 .contact {
   font-size: 13.5px;
 }
@@ -78,9 +97,67 @@
   gap: 9px;
 }
 
-@media (min-width: 1280px) {
-  .customer,
-  .assignee {
+@media (max-width: 1399px) {
+  .table {
+    --cell-gap: 5px;
+
+    font-size: 13.5px;
+  }
+
+  .table th button {
+    font-size: 12.5px;
+  }
+
+  .table th:first-child button,
+  .table td:first-child {
+    padding-left: 14px;
+  }
+
+  .table th.subject {
+    min-width: 110px;
+  }
+
+  /* The initials, which repeat the name beside them. */
+  .assignee > span {
+    display: none;
+  }
+}
+
+/* The narrowest windows have no room for when a ticket was created. */
+@media (max-width: 1179px) {
+  .table {
+    --cell-gap: 4px;
+  }
+
+  .table th:last-child,
+  .table td:last-child {
+    display: none;
+  }
+
+  .table th:first-child button,
+  .table td:first-child {
+    padding-left: 10px;
+  }
+
+  .table th.subject {
+    min-width: 86px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .customer {
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1680px) {
+  .table {
+    --cell-gap: 12px;
+  }
+
+  .assignee,
+  .created,
+  .status > span {
     white-space: nowrap;
   }
 }

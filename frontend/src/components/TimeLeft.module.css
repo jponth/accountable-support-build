@@ -1,0 +1,53 @@
+.time {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.met {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink-soft);
+}
+
+.breached {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.breached .time {
+  color: var(--raspberry-ink);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.close {
+  background: var(--marigold);
+  color: var(--midnight);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+.late {
+  background: var(--raspberry);
+  color: white;
+  font-weight: 700;
+}
+
+/* The clock has stopped, so there's nothing left to hurry for. */
+.past {
+  background: #fde3ea;
+  color: var(--raspberry-ink);
+}

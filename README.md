@@ -22,6 +22,7 @@ The first run takes a minute or two while it fetches what it needs. When it says
 ### What it does so far
 
 - **Tickets**, the landing page, lists every ticket. Search subjects and customers, filter by status, priority, organization and assignee, and click a column heading to sort. The page's address remembers your view.
+- **SLA targets** show the time left for the first reply and for solving each ticket, by its priority. A ticket in the last fifth of its time is marked, and one past a target is flagged as breached. **Breached** in the filters lists only those.
 - **New ticket** adds a ticket on behalf of a customer who emailed or phoned.
 
 It starts with sample data: about 150 tickets from the past three months, with conversations, help articles and ratings that later pages will show. Everything is kept in `data/support.db`, so your changes are still there after a restart.

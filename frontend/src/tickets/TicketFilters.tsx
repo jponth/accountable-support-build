@@ -1,4 +1,4 @@
-import { Search } from "lucide-react";
+import { Flag, Search } from "lucide-react";
 import { useOrganizations, useTeam } from "../api/people";
 import { priorities } from "../api/tickets";
 import { Button } from "../components/Button";
@@ -58,6 +58,15 @@ export function TicketFilters({ filters }: { filters: ReturnType<typeof useTicke
           </option>
         ))}
       </Select>
+      <button
+        type="button"
+        className={styles.breached}
+        aria-pressed={values.breached === "true"}
+        onClick={() => setFilter("breached", values.breached === "true" ? "" : "true")}
+      >
+        <Flag size={15} aria-hidden />
+        Breached
+      </button>
       <Button onClick={filters.clear} disabled={!filters.isFiltered}>
         Clear
       </Button>
