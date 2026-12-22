@@ -23,8 +23,9 @@ The first run takes a minute or two while it fetches what it needs. When it says
 
 - **Tickets**, the landing page, lists every ticket. Search subjects and customers, filter by status, priority, organization and assignee, and click a column heading to sort. The page's address remembers your view.
 - **New ticket** adds a ticket on behalf of a customer who emailed or phoned.
+- **Knowledge base** lists the help articles by category. Search titles, categories and text, open an article to read it and see the tickets linked to it, and write new articles or edit the ones there.
 
-It starts with sample data: about 150 tickets from the past three months, with conversations, help articles and ratings that later pages will show. Everything is kept in `data/support.db`, so your changes are still there after a restart.
+It starts with sample data: about 150 tickets from the past three months, with help articles linked to some of them, and conversations and ratings that later pages will show. Everything is kept in `data/support.db`, so your changes are still there after a restart.
 
 ### Other commands
 
