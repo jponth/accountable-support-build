@@ -1,0 +1,27 @@
+{
+  "name": "accountable-support",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "seed": "node scripts/setup.mjs && uv run --locked python -m support.reset",
+    "test": "npm run check:quick && npm run test:e2e",
+    "check:quick": "node scripts/setup.mjs && npm run typecheck && npm run test:frontend && npm run test:backend",
+    "typecheck": "tsc -p tsconfig.json && npm run typecheck -w frontend && uv run --locked mypy",
+    "test:frontend": "npm run test -w frontend",
+    "test:backend": "uv run --locked pytest",
+    "test:e2e": "node scripts/setup.mjs && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.1.2"
+  }
+}

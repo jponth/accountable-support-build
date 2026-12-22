@@ -1,0 +1,27 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: background 120ms;
+}
+
+.primary {
+  background: var(--sea-green);
+  color: var(--midnight);
+}
+
+.primary:hover:enabled {
+  background: #05c391;
+}
+
+.quiet {
+  background: #e2e9eb;
+}
+
+.quiet:hover:enabled {
+  background: #d5dfe2;
+}

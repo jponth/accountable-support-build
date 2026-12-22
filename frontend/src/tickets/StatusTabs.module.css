@@ -1,0 +1,40 @@
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--panel);
+  font-weight: 550;
+  text-align: left;
+  transition: background 120ms;
+}
+
+.tab:hover {
+  background: #e2e9eb;
+}
+
+.tab[aria-pressed="true"] {
+  background: var(--midnight);
+  color: white;
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+.tab[aria-pressed="true"] .count {
+  color: var(--sea-green);
+}

@@ -1,0 +1,23 @@
+.filters {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 150px 200px 180px auto;
+  gap: 10px;
+  padding: 16px;
+}
+
+.search {
+  position: relative;
+}
+
+.search svg {
+  position: absolute;
+  top: 50%;
+  left: 13px;
+  color: var(--ink-soft);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.search input {
+  padding-left: 38px;
+}
