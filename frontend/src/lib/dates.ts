@@ -13,3 +13,18 @@ export function formatDateTime(iso: string, now = new Date()): string {
   else if (date.toDateString() === yesterday.toDateString()) dayName = "Yesterday";
   return `${dayName}, ${time.format(date)}`;
 }
+
+/** A date without a time, such as "2026-11-03", as "3 Nov". */
+export function formatDay(date: string): string {
+  // With a time, it's read in the reader's time zone. Without one, it would be read as UTC.
+  return day.format(new Date(`${date}T00:00`));
+}
+
+/** A length of time, such as "25 min", "3.5 hours" or "2 days". */
+export function formatHours(hours: number): string {
+  const minutes = Math.round(hours * 60);
+  if (minutes < 60) return `${minutes} min`;
+  const inDays = hours >= 23.95;
+  const amount = Math.round((inDays ? hours / 24 : hours) * 10) / 10;
+  return `${amount} ${inDays ? "day" : "hour"}${amount === 1 ? "" : "s"}`;
+}

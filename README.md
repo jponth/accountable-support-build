@@ -23,6 +23,7 @@ The first run takes a minute or two while it fetches what it needs. When it says
 
 - **Tickets**, the landing page, lists every ticket. Search subjects and customers, filter by status, priority, organization and assignee, and click a column heading to sort. The page's address remembers your view.
 - **New ticket** adds a ticket on behalf of a customer who emailed or phoned.
+- **Dashboard** charts the past 14 weeks: tickets raised and solved each week, the median time to first reply and to solve by priority, tickets past a target, and the satisfaction score. Every chart can be shown as a table.
 
 It starts with sample data: about 150 tickets from the past three months, with conversations, help articles and ratings that later pages will show. Everything is kept in `data/support.db`, so your changes are still there after a restart.
 
