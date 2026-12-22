@@ -1,0 +1,79 @@
+.entries {
+  display: grid;
+  gap: 14px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.message {
+  width: 88%;
+  padding: 14px 18px 16px;
+  border-radius: 14px;
+}
+
+.customer {
+  background: var(--page);
+}
+
+/* The team's side of the conversation. */
+.reply,
+.note {
+  margin-left: auto;
+}
+
+.reply {
+  background: #d9f7ee;
+}
+
+.note {
+  background: #fff0cf;
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.author {
+  font-weight: 650;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+}
+
+.label svg {
+  align-self: center;
+}
+
+.time {
+  margin-left: auto;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.body {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.change {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 18px;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+}
+
+.change svg {
+  flex: none;
+}

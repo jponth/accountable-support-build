@@ -1,0 +1,52 @@
+.composer {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.kinds {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--page);
+  justify-self: start;
+}
+
+.kind {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  font-weight: 550;
+}
+
+.kind:hover:enabled {
+  background: #e2e9eb;
+}
+
+.kind[aria-pressed="true"] {
+  background: var(--midnight);
+  color: white;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.actions button {
+  flex: none;
+}
+
+.hint {
+  color: var(--ink-soft);
+  font-size: 13.5px;
+}
+
+.error {
+  margin: 0;
+  color: var(--raspberry-ink);
+}

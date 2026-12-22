@@ -1,0 +1,55 @@
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  color: var(--ink-soft);
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--midnight);
+}
+
+.header {
+  margin-bottom: 22px;
+  overflow-wrap: anywhere;
+}
+
+.number {
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.columns {
+  display: grid;
+  align-items: start;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr) 300px;
+}
+
+.side {
+  display: grid;
+  gap: 18px;
+}
+
+.panel {
+  padding: 22px 24px 24px;
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+.message {
+  margin: 0;
+  padding: 56px 24px 64px;
+  border-radius: 16px;
+  background: var(--panel);
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.message p {
+  margin: 0 0 16px;
+}

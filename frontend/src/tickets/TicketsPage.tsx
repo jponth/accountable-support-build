@@ -1,5 +1,6 @@
 import { Plus, X } from "lucide-react";
 import { useState } from "react";
+import { Link, useLocation } from "react-router";
 import { type Ticket, useTickets } from "../api/tickets";
 import { Button } from "../components/Button";
 import { usePageTitle } from "../lib/usePageTitle";
@@ -13,6 +14,7 @@ import { useTicketFilters } from "./useTicketFilters";
 export function TicketsPage() {
   usePageTitle("Tickets");
   const filters = useTicketFilters();
+  const { search } = useLocation();
   const { data, isError, refetch } = useTickets(filters.query);
   const [isAdding, setIsAdding] = useState(false);
   const [added, setAdded] = useState<Ticket | null>(null);
@@ -37,7 +39,15 @@ export function TicketsPage() {
         {added && (
           <div className={styles.added}>
             <span>
-              Ticket <span className={styles.number}>#{added.number}</span> added for{" "}
+              Ticket{" "}
+              <Link
+                to={`/tickets/${added.number}`}
+                state={{ listSearch: search }}
+                className={styles.number}
+              >
+                #{added.number}
+              </Link>{" "}
+              added for{" "}
               {added.contact.name}.{isAddedHidden && " Your filters are hiding it."}
             </span>
             {isAddedHidden && (

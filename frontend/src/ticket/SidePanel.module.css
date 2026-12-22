@@ -1,0 +1,53 @@
+/* The panels beside a ticket's conversation. */
+.panel {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+.panel h2 {
+  font-size: 17px;
+}
+
+.error {
+  margin: 6px 0 0;
+  color: var(--raspberry-ink);
+  font-size: 13.5px;
+}
+
+.name {
+  font-weight: 600;
+}
+
+.soft {
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  overflow-wrap: anywhere;
+}
+
+.facts {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.facts div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.facts dt {
+  color: var(--ink-soft);
+  font-size: 13.5px;
+}
+
+.facts dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  text-align: right;
+}

@@ -23,8 +23,9 @@ The first run takes a minute or two while it fetches what it needs. When it says
 
 - **Tickets**, the landing page, lists every ticket. Search subjects and customers, filter by status, priority, organization and assignee, and click a column heading to sort. The page's address remembers your view.
 - **New ticket** adds a ticket on behalf of a customer who emailed or phoned.
+- **A ticket's own page** opens when you click it in the list. It shows the conversation, oldest first, with internal notes and every change of status, priority or assignee. From here you can reply, add a note, record the customer's answer, and change the status, priority or assignee. Replies and notes are written as the ticket's assignee, so an unassigned ticket needs one first.
 
-It starts with sample data: about 150 tickets from the past three months, with conversations, help articles and ratings that later pages will show. Everything is kept in `data/support.db`, so your changes are still there after a restart.
+It starts with sample data: about 150 tickets from the past three months, with conversations, and help articles and ratings that later pages will show. Everything is kept in `data/support.db`, so your changes are still there after a restart.
 
 ### Other commands
 

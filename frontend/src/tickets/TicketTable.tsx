@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowUp } from "lucide-react";
+import { Link, useLocation } from "react-router";
 import type { Ticket } from "../api/tickets";
 import { Avatar } from "../components/Avatar";
 import { PriorityBadge, StatusLabel } from "../components/TicketBadges";
@@ -24,6 +25,8 @@ interface TicketTableProps {
 }
 
 export function TicketTable({ tickets, sort, direction, onSort }: TicketTableProps) {
+  // The ticket page uses this to come back to the same view of the list.
+  const { search } = useLocation();
   const Arrow = direction === "asc" ? ArrowUp : ArrowDown;
   return (
     <table className={styles.table}>
@@ -47,7 +50,11 @@ export function TicketTable({ tickets, sort, direction, onSort }: TicketTablePro
         {tickets.map((ticket) => (
           <tr key={ticket.number}>
             <td className={styles.number}>#{ticket.number}</td>
-            <td className={styles.subject}>{ticket.subject}</td>
+            <td className={styles.subject}>
+              <Link to={`/tickets/${ticket.number}`} state={{ listSearch: search }}>
+                {ticket.subject}
+              </Link>
+            </td>
             <td className={styles.customer}>
               {ticket.organization.name}
               <div className={styles.contact}>{ticket.contact.name}</div>

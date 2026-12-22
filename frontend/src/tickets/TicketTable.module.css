@@ -45,6 +45,10 @@
   padding-left: 20px;
 }
 
+.table tbody tr {
+  position: relative;
+}
+
 .table tbody tr:hover {
   background: #f7f9fa;
 }
@@ -66,6 +70,31 @@
   font-weight: 600;
   overflow-wrap: anywhere;
   text-wrap: pretty;
+}
+
+.subject a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Makes the whole row open the ticket. */
+.subject a::after {
+  position: absolute;
+  content: "";
+  inset: 0;
+}
+
+.subject a:hover {
+  text-decoration: underline;
+}
+
+.subject a:focus-visible {
+  outline: none;
+}
+
+.subject a:focus-visible::after {
+  outline: 2px solid var(--cerulean);
+  outline-offset: -2px;
 }
 
 .contact {
