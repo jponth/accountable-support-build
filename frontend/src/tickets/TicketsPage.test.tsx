@@ -25,6 +25,7 @@ const ticket: Ticket = {
       stopped_at: "2026-11-03T12:00:00Z",
     },
   },
+  rating: null,
 };
 const added: Ticket = { ...ticket, number: 1043, subject: "Till is frozen", status: "New", assignee: null };
 
@@ -86,6 +87,26 @@ test("shows each ticket and the counts by status", async () => {
   }
   expect(screen.getByRole("button", { name: "10 All tickets" })).toHaveAttribute("aria-pressed", "true");
   expect(screen.getByRole("button", { name: "7 Solved" })).toBeInTheDocument();
+});
+
+test("shows a solved ticket's rating and comment, or the link to the rating page", async () => {
+  const solved: Ticket = { ...ticket, status: "Solved", solved_at: "2026-11-03T11:00:00Z" };
+  const rated: Ticket = { ...solved, number: 1050, rating: { score: 4, comment: "Quick answer" } };
+  answerTickets = () => Response.json({ ...list, tickets: [ticket, solved, rated] });
+  renderPage();
+  const [, open, unrated, withRating] = await waitFor(() => {
+    const rows = screen.getAllByRole("row");
+    expect(rows).toHaveLength(4);
+    return rows;
+  });
+  expect(within(open!).queryByRole("link")).not.toBeInTheDocument();
+  expect(within(unrated!).getByRole("link", { name: "Rating page" })).toHaveAttribute(
+    "href",
+    "/satisfaction/1042",
+  );
+  expect(within(withRating!).getByRole("img", { name: "Rated 4 out of 5" })).toBeInTheDocument();
+  expect(within(withRating!).getByText("“Quick answer”")).toBeInTheDocument();
+  expect(within(withRating!).queryByRole("link")).not.toBeInTheDocument();
 });
 
 test("keeps the search and filters in the address and sends them to the API", async () => {

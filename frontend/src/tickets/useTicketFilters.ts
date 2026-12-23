@@ -12,11 +12,12 @@ export type SortColumn =
   | "first_reply"
   | "solve"
   | "assignee"
+  | "rating"
   | "created_at";
 export type Direction = "asc" | "desc";
 
-// The first click on these sorts them from the top: newest, or most pressing.
-const descendingFirst: SortColumn[] = ["number", "priority", "created_at"];
+// The first click on these sorts them from the top: newest, most pressing or best rated.
+const descendingFirst: SortColumn[] = ["number", "priority", "rating", "created_at"];
 
 /**
  * The ticket list's filters and sorting, kept in the page's address so that they survive

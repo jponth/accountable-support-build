@@ -17,6 +17,7 @@ from support.schema import (
     contacts,
     entries,
     organizations,
+    ratings,
     team_members,
     tickets,
 )
@@ -39,6 +40,7 @@ SortColumn = Literal[
     "first_reply",
     "solve",
     "assignee",
+    "rating",
     "created_at",
 ]
 
@@ -58,6 +60,11 @@ class TicketAssignee(BaseModel):
     name: str
 
 
+class TicketRating(BaseModel):
+    score: int
+    comment: str | None
+
+
 class Ticket(BaseModel):
     number: int
     subject: str
@@ -70,6 +77,7 @@ class Ticket(BaseModel):
     first_answered_at: datetime | None
     solved_at: datetime | None
     sla: Sla
+    rating: TicketRating | None
 
 
 class TicketList(BaseModel):
@@ -106,17 +114,20 @@ TICKET_JOIN = (
     tickets.join(contacts, tickets.c.contact_id == contacts.c.id)
     .join(organizations, contacts.c.organization_id == organizations.c.id)
     .outerjoin(team_members, tickets.c.assignee_id == team_members.c.id)
+    .outerjoin(ratings, tickets.c.number == ratings.c.ticket_number)
 )
 
 
 def select_tickets() -> Select[Any]:
-    """Tickets with the names of their customer and assignee, for `to_ticket`."""
+    """Tickets with the names of their customer and assignee, and their rating, for `to_ticket`."""
     return select(
         tickets,
         contacts.c.name.label("contact_name"),
         organizations.c.id.label("organization_id"),
         organizations.c.name.label("organization_name"),
         team_members.c.name.label("assignee_name"),
+        ratings.c.score.label("rating_score"),
+        ratings.c.comment.label("rating_comment"),
     ).select_from(TICKET_JOIN)
 
 
@@ -137,6 +148,11 @@ def to_ticket(row: Any) -> Ticket:
         first_answered_at=row.first_answered_at,
         solved_at=row.solved_at,
         sla=to_sla(row.priority, row.created_at, row.first_answered_at, row.solved_at),
+        rating=(
+            None
+            if row.rating_score is None
+            else TicketRating(score=row.rating_score, comment=row.rating_comment)
+        ),
     )
 
 
@@ -181,6 +197,7 @@ SORT_KEYS: dict[SortColumn, tuple[ColumnElement[Any], ...]] = {
     "first_reply": (first_reply_running_due,),
     "solve": (solve_running_due,),
     "assignee": (func.fold(team_members.c.name),),
+    "rating": (ratings.c.score,),
     "created_at": (tickets.c.created_at,),
 }
 
@@ -193,7 +210,7 @@ def list_tickets(engine: Database, filters: Annotated[TicketFilters, Query()]) -
         listed = listed.where(tickets.c.status == filters.status)
     descending = filters.direction == "desc"
     for key in SORT_KEYS[filters.sort]:
-        # Unassigned tickets go last in both directions.
+        # Unassigned and unrated tickets go last in both directions.
         listed = listed.order_by((key.desc() if descending else key.asc()).nulls_last())
     listed = listed.order_by(tickets.c.number.desc())
 

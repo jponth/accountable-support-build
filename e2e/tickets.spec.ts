@@ -4,7 +4,9 @@ test("opens on the ticket list with sample data", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle("Tickets | Accountable Support");
   await expect(page.getByRole("heading", { name: "Tickets" })).toBeVisible();
-  await expect.poll(() => page.locator("tbody tr").count()).toBeGreaterThan(100);
+  // Counting doesn't wait for the tickets to load, so wait for the first one.
+  await expect(page.locator("tbody tr").first()).toBeVisible();
+  expect(await page.locator("tbody tr").count()).toBeGreaterThan(100);
 });
 
 test("finds tickets by searching, filtering and sorting, and keeps the view after a refresh", async ({
