@@ -46,3 +46,26 @@ test("writes an article and edits it, and the changes are still there after a re
   await page.getByRole("link", { name: "Knowledge base" }).first().click();
   await expect(page.getByRole("region", { name: "Tills" })).toContainText("Clean the till screen");
 });
+
+test("links an article to a ticket, and each shows the other", async ({ page }) => {
+  // A new ticket has no articles yet.
+  await page.goto("/?status=New");
+  await page.locator("tbody tr").first().getByRole("link").first().click();
+  const subject = await page.getByRole("heading", { level: 1 }).innerText();
+  const panel = page.getByRole("region", { name: "Help articles" });
+  await expect(panel.getByText("No articles linked yet.")).toBeVisible();
+
+  await panel.getByRole("searchbox").fill("two-step new phone");
+  await panel.getByRole("button", { name: "Link Set up two-step sign-in on a new phone" }).click();
+  const article = panel.getByRole("link", { name: "Set up two-step sign-in on a new phone" });
+  await expect(article).toBeVisible();
+  await page.reload();
+  await article.click();
+
+  await page.getByRole("region", { name: /Linked tickets/ }).getByRole("link", { name: subject }).first().click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(subject);
+  await panel.getByRole("button", { name: /^Unlink/ }).click();
+  await expect(panel.getByText("No articles linked yet.")).toBeVisible();
+  await page.reload();
+  await expect(panel.getByText("No articles linked yet.")).toBeVisible();
+});

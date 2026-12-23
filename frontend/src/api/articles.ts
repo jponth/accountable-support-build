@@ -53,3 +53,29 @@ export function useSaveArticle(id?: number) {
     },
   });
 }
+
+/** The articles linked to a ticket, in the order they were linked. */
+export function useLinkedArticles(number: number) {
+  return useQuery({
+    queryKey: linkedKey(number),
+    queryFn: ({ signal }) => api<Article[]>(`/tickets/${number}/articles`, { signal }),
+  });
+}
+
+const linkedKey = (number: number) => ["articles", "linked", number];
+
+/** Links an article to a ticket, or unlinks it. */
+export function useLinkArticle(number: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ article, isLinked }: { article: Article; isLinked: boolean }) =>
+      api<Article[]>(`/tickets/${number}/articles/${article.id}`, {
+        method: isLinked ? "PUT" : "DELETE",
+      }),
+    onSuccess: (linked) => {
+      queryClient.setQueryData(linkedKey(number), linked);
+      // Every article also shows its own linked tickets.
+      void queryClient.invalidateQueries({ queryKey: ["articles"] });
+    },
+  });
+}

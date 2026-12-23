@@ -59,7 +59,9 @@ function LinkedTickets({ tickets }: { tickets: Ticket[] }) {
         <ul>
           {tickets.map(({ number, subject, organization, status }) => (
             <li key={number}>
-              <div className={styles.subject}>{subject}</div>
+              <Link to={`/tickets/${number}`} className={styles.subject}>
+                {subject}
+              </Link>
               <div className={styles.facts}>
                 <span className={styles.number}>#{number}</span>
                 <span>{organization.name}</span>

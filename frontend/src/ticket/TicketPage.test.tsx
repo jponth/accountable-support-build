@@ -56,6 +56,7 @@ beforeEach(() => {
       ]);
     }
     if (path === "/api/organizations") return Response.json([]);
+    if (path.endsWith("/articles")) return Response.json([]);
     if (path.startsWith("/api/tickets?")) {
       return Response.json({
         tickets: [ticket],
