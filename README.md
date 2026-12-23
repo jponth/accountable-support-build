@@ -23,10 +23,11 @@ The first run takes a minute or two while it fetches what it needs. When it says
 
 - **Tickets**, the landing page, lists every ticket. Search subjects and customers, filter by status, priority, organization and assignee, and click a column heading to sort. The page's address remembers your view. Solved tickets show the customer's rating and comment.
 - **New ticket** adds a ticket on behalf of a customer who emailed or phoned.
+- **Knowledge base** lists the help articles by category. Search titles, categories and text, open an article to read it and see the tickets linked to it, and write new articles or edit the ones there.
 - **Dashboard** charts the past 14 weeks: tickets raised and solved each week, the median time to first reply and to solve by priority, tickets past a target, and the satisfaction score. Every chart can be shown as a table.
 - **Satisfaction page** is where a customer rates a solved ticket from 1 to 5 and can leave a comment. No email is sent, so open it with the **Rating page** link beside a solved ticket that has no rating yet.
 
-It starts with sample data: about 150 tickets from the past three months, with ratings on most of the solved ones, and conversations and help articles that later pages will show. Everything is kept in `data/support.db`, so your changes are still there after a restart.
+It starts with sample data: about 150 tickets from the past three months, with ratings on most of the solved ones, help articles linked to some of them, and conversations that later pages will show. Everything is kept in `data/support.db`, so your changes are still there after a restart.
 
 ### Other commands
 
