@@ -1,0 +1,15 @@
+.stars {
+  display: inline-flex;
+  gap: 1px;
+  vertical-align: middle;
+}
+
+.on {
+  fill: var(--marigold);
+  stroke: var(--marigold);
+}
+
+.off {
+  fill: #e2e9eb;
+  stroke: #e2e9eb;
+}

@@ -1,7 +1,9 @@
 import { ArrowDown, ArrowUp } from "lucide-react";
 import type { Ticket } from "../api/tickets";
 import { Avatar } from "../components/Avatar";
+import { RatingStars } from "../components/RatingStars";
 import { PriorityBadge, StatusLabel } from "../components/TicketBadges";
+import { SatisfactionLink } from "../satisfaction/SatisfactionLink";
 import { formatDateTime } from "../lib/dates";
 import styles from "./TicketTable.module.css";
 import type { Direction, SortColumn } from "./useTicketFilters";
@@ -13,6 +15,7 @@ const columns: { id: SortColumn; label: string }[] = [
   { id: "priority", label: "Priority" },
   { id: "status", label: "Status" },
   { id: "assignee", label: "Assignee" },
+  { id: "rating", label: "Rating" },
   { id: "created_at", label: "Created" },
 ];
 
@@ -47,7 +50,14 @@ export function TicketTable({ tickets, sort, direction, onSort }: TicketTablePro
         {tickets.map((ticket) => (
           <tr key={ticket.number}>
             <td className={styles.number}>#{ticket.number}</td>
-            <td className={styles.subject}>{ticket.subject}</td>
+            <td>
+              <div className={styles.subject}>{ticket.subject}</div>
+              {ticket.rating?.comment && (
+                <div className={styles.comment} title={ticket.rating.comment}>
+                  “{ticket.rating.comment}”
+                </div>
+              )}
+            </td>
             <td className={styles.customer}>
               {ticket.organization.name}
               <div className={styles.contact}>{ticket.contact.name}</div>
@@ -66,6 +76,15 @@ export function TicketTable({ tickets, sort, direction, onSort }: TicketTablePro
                 </span>
               ) : (
                 <span className={styles.unassigned}>Unassigned</span>
+              )}
+            </td>
+            <td className={styles.rating}>
+              {ticket.rating ? (
+                <RatingStars score={ticket.rating.score} />
+              ) : (
+                ticket.status === "Solved" && (
+                  <SatisfactionLink number={ticket.number}>Rating page</SatisfactionLink>
+                )
               )}
             </td>
             <td className={styles.created}>{formatDateTime(ticket.created_at)}</td>
