@@ -102,6 +102,16 @@ test("shows the conversation in order, and who it's about", async () => {
   expect(document.title).toBe("#1042 Booking page is down | Accountable Support");
 });
 
+test("shows how the ticket stands against its targets", async () => {
+  const stopped_at = "2026-11-03T10:20:00Z";
+  const due_at = new Date(Date.now() + 90 * 60_000).toISOString();
+  const first_reply = { ...ticket.sla.first_reply, stopped_at };
+  answerTicket = () => Response.json({ ...ticket, sla: { first_reply, solve: { ...ticket.sla.solve, due_at } } });
+  renderApp();
+  const targets = within(await screen.findByRole("region", { name: "Targets" }));
+  expect(targets.getAllByRole("definition").map((target) => target.textContent)).toEqual(["Met", "1h 30m left"]);
+});
+
 test("opens from anywhere on a row", async () => {
   const user = renderApp("/");
   await user.click(await screen.findByText("Harbor & Pine", { selector: "td" }));

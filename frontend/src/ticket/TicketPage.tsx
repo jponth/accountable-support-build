@@ -9,6 +9,7 @@ import { TicketFacts } from "./TicketFacts";
 import styles from "./TicketPage.module.css";
 import { TicketProperties } from "./TicketProperties";
 import { TicketSatisfaction } from "./TicketSatisfaction";
+import { TicketTargets } from "./TicketTargets";
 
 export function TicketPage() {
   const { number = "" } = useParams();
@@ -40,6 +41,7 @@ export function TicketPage() {
             </section>
             <aside className={styles.side} aria-label="About this ticket">
               <TicketProperties key={ticket.number} ticket={ticket} />
+              <TicketTargets ticket={ticket} />
               <TicketSatisfaction ticket={ticket} />
               <TicketFacts ticket={ticket} />
             </aside>

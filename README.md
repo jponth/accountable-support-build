@@ -22,7 +22,7 @@ The first run takes a minute or two while it fetches what it needs. When it says
 ### What it does so far
 
 - **Tickets**, the landing page, lists every ticket. Search subjects and customers, filter by status, priority, organization and assignee, and click a column heading to sort. The page's address remembers your view. Solved tickets show the customer's rating and comment.
-- **SLA targets** show the time left for the first reply and for solving each ticket, by its priority. A ticket in the last fifth of its time is marked, and one past a target is flagged as breached. **Breached** in the filters lists only those.
+- **SLA targets** show the time left for the first reply and for solving each ticket, by its priority, in the list and on the ticket. A ticket in the last fifth of its time is marked, and one past a target is flagged as breached. **Breached** in the filters lists only those.
 - **New ticket** adds a ticket on behalf of a customer who emailed or phoned.
 - **A ticket's own page** opens when you click it in the list. It shows the conversation, oldest first, with internal notes and every change of status, priority or assignee. From here you can reply, add a note, record the customer's answer, and change the status, priority or assignee. Replies and notes are written as the ticket's assignee, so an unassigned ticket needs one first.
 - **Knowledge base** lists the help articles by category. Search titles, categories and text, open an article to read it and see the tickets linked to it, and write new articles or edit the ones there.
