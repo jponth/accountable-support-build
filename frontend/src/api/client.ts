@@ -8,7 +8,7 @@ export class ApiError extends Error {
   }
 }
 
-/** Calls the backend, and throws if the answer isn't a success. */
+/** Calls the backend, and throws an ApiError if the answer isn't a success. */
 export async function api<T>(path: string, options?: RequestInit): Promise<T> {
   const response = await fetch(`/api${path}`, options);
   if (!response.ok) throw new ApiError(path, response.status);
@@ -25,6 +25,10 @@ function sendJson<T>(method: string, path: string, body: unknown): Promise<T> {
 
 export function postJson<T>(path: string, body: unknown): Promise<T> {
   return sendJson<T>("POST", path, body);
+}
+
+export function patchJson<T>(path: string, body: unknown): Promise<T> {
+  return sendJson<T>("PATCH", path, body);
 }
 
 export function putJson<T>(path: string, body: unknown): Promise<T> {

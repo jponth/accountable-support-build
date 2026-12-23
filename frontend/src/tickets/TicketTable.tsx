@@ -1,4 +1,6 @@
 import { ArrowDown, ArrowUp } from "lucide-react";
+import type { MouseEvent } from "react";
+import { Link, useLocation, useNavigate } from "react-router";
 import type { Ticket } from "../api/tickets";
 import { Avatar } from "../components/Avatar";
 import { RatingStars } from "../components/RatingStars";
@@ -31,8 +33,20 @@ interface TicketTableProps {
 }
 
 export function TicketTable({ tickets, sort, direction, onSort }: TicketTableProps) {
+  // The ticket page uses this to come back to the same view of the list.
+  const { search } = useLocation();
+  const linkState = { listSearch: search };
+  const navigate = useNavigate();
   const now = useNow();
   const Arrow = direction === "asc" ? ArrowUp : ArrowDown;
+
+  /** Opens the ticket from anywhere on its row, except a link or while selecting text. */
+  function openFromRow(event: MouseEvent, number: number) {
+    const isLink = (event.target as Element).closest("a") !== null;
+    if (isLink || window.getSelection()?.type === "Range") return;
+    void navigate(`/tickets/${number}`, { state: linkState });
+  }
+
   return (
     <div className={styles.scroll}>
       <table className={styles.table}>
@@ -55,10 +69,14 @@ export function TicketTable({ tickets, sort, direction, onSort }: TicketTablePro
         </thead>
         <tbody>
           {tickets.map((ticket) => (
-            <tr key={ticket.number}>
+            <tr key={ticket.number} onClick={(event) => openFromRow(event, ticket.number)}>
               <td className={styles.number}>#{ticket.number}</td>
               <td>
-                <div className={styles.subject}>{ticket.subject}</div>
+                <div className={styles.subject}>
+                  <Link to={`/tickets/${ticket.number}`} state={linkState}>
+                    {ticket.subject}
+                  </Link>
+                </div>
                 {ticket.rating?.comment && (
                   <div className={styles.comment} title={ticket.rating.comment}>
                     “{ticket.rating.comment}”

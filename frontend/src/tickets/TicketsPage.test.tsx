@@ -99,14 +99,14 @@ test("shows a solved ticket's rating and comment, or the link to the rating page
     expect(rows).toHaveLength(4);
     return rows;
   });
-  expect(within(open!).queryByRole("link")).not.toBeInTheDocument();
+  expect(within(open!).queryByRole("link", { name: "Rating page" })).not.toBeInTheDocument();
   expect(within(unrated!).getByRole("link", { name: "Rating page" })).toHaveAttribute(
     "href",
     "/satisfaction/1042",
   );
   expect(within(withRating!).getByRole("img", { name: "Rated 4 out of 5" })).toBeInTheDocument();
   expect(within(withRating!).getByText("“Quick answer”")).toBeInTheDocument();
-  expect(within(withRating!).queryByRole("link")).not.toBeInTheDocument();
+  expect(within(withRating!).queryByRole("link", { name: "Rating page" })).not.toBeInTheDocument();
 });
 
 test("keeps the search and filters in the address and sends them to the API", async () => {

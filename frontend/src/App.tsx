@@ -6,6 +6,7 @@ import { DashboardPage } from "./dashboard/DashboardPage";
 import { Layout } from "./layout/Layout";
 import { NotFoundPage } from "./layout/NotFoundPage";
 import { SatisfactionPage } from "./satisfaction/SatisfactionPage";
+import { TicketPage } from "./ticket/TicketPage";
 import { TicketsPage } from "./tickets/TicketsPage";
 
 export function App() {
@@ -15,6 +16,7 @@ export function App() {
       <Route path="satisfaction/:number" element={<SatisfactionPage />} />
       <Route element={<Layout />}>
         <Route index element={<TicketsPage />} />
+        <Route path="tickets/:number" element={<TicketPage />} />
         <Route path="articles" element={<ArticlesPage />} />
         <Route path="articles/new" element={<NewArticlePage />} />
         <Route path="articles/:id" element={<ArticlePage />} />
