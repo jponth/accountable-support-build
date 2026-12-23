@@ -36,6 +36,7 @@ const wifiWithTickets: ArticleWithTickets = {
       created_at: "2026-11-03T09:30:00Z",
       first_answered_at: null,
       solved_at: null,
+      rating: null,
     },
   ],
 };

@@ -1,14 +1,14 @@
 /** An answer from the backend that isn't a success. */
 export class ApiError extends Error {
-  readonly status: number;
-
-  constructor(path: string, status: number) {
+  constructor(
+    path: string,
+    readonly status: number,
+  ) {
     super(`${path} answered ${status}`);
-    this.status = status;
   }
 }
 
-/** Calls the backend, and throws an ApiError if the answer isn't a success. */
+/** Calls the backend, and throws if the answer isn't a success. */
 export async function api<T>(path: string, options?: RequestInit): Promise<T> {
   const response = await fetch(`/api${path}`, options);
   if (!response.ok) throw new ApiError(path, response.status);
