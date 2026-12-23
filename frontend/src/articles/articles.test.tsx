@@ -112,6 +112,10 @@ test("shows an article with its linked tickets", async () => {
   expect(await screen.findByRole("heading", { name: wifi.title })).toBeInTheDocument();
   expect(screen.getByText(/Restart the router/).textContent).toBe(wifi.body);
   const tickets = screen.getByRole("region", { name: /Linked tickets/ });
+  expect(within(tickets).getByRole("link", { name: "Wi-Fi drops in the bar" })).toHaveAttribute(
+    "href",
+    "/tickets/1042",
+  );
   for (const text of ["#1042", "Wi-Fi drops in the bar", "Harbor & Pine", "Solved"]) {
     expect(within(tickets).getByText(text)).toBeInTheDocument();
   }

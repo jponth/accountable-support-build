@@ -5,6 +5,7 @@ import { Button } from "../components/Button";
 import { usePageTitle } from "../lib/usePageTitle";
 import { Composer } from "./Composer";
 import { Conversation } from "./Conversation";
+import { LinkedArticles } from "./LinkedArticles";
 import { TicketFacts } from "./TicketFacts";
 import styles from "./TicketPage.module.css";
 import { TicketProperties } from "./TicketProperties";
@@ -43,6 +44,7 @@ export function TicketPage() {
               <TicketProperties key={ticket.number} ticket={ticket} />
               <TicketTargets ticket={ticket} />
               <TicketSatisfaction ticket={ticket} />
+              <LinkedArticles key={`articles-${ticket.number}`} number={ticket.number} />
               <TicketFacts ticket={ticket} />
             </aside>
           </div>
