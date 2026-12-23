@@ -27,7 +27,7 @@ The first run takes a minute or two while it fetches what it needs. When it says
 - **A ticket's own page** opens when you click it in the list. It shows the conversation, oldest first, with internal notes and every change of status, priority or assignee. From here you can reply, add a note, record the customer's answer, and change the status, priority or assignee. Replies and notes are written as the ticket's assignee, so an unassigned ticket needs one first.
 - **Knowledge base** lists the help articles by category. Search titles, categories and text, open an article to read it and see the tickets linked to it, and write new articles or edit the ones there.
 - **Dashboard** charts the past 14 weeks: tickets raised and solved each week, the median time to first reply and to solve by priority, tickets past a target, and the satisfaction score. Every chart can be shown as a table.
-- **Satisfaction page** is where a customer rates a solved ticket from 1 to 5 and can leave a comment. No email is sent, so open it with the **Rating page** link beside a solved ticket that has no rating yet.
+- **Satisfaction page** is where a customer rates a solved ticket from 1 to 5 and can leave a comment. No email is sent, so open it from the link on a solved ticket's own page, or the **Rating page** link in the list beside one that has no rating yet. The rating and comment then show on the ticket and in the list.
 
 It starts with sample data: about 150 tickets from the past three months, with conversations, ratings on most of the solved ones, and help articles linked to some of them. Everything is kept in `data/support.db`, so your changes are still there after a restart.
 
