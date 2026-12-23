@@ -17,6 +17,14 @@ const ticket: Ticket = {
   created_at: "2026-11-03T09:30:00Z",
   first_answered_at: null,
   solved_at: null,
+  sla: {
+    first_reply: { close_at: "2026-11-03T10:18:00Z", due_at: "2026-11-03T10:30:00Z", stopped_at: null },
+    solve: {
+      close_at: "2026-11-03T12:42:00Z",
+      due_at: "2026-11-03T13:30:00Z",
+      stopped_at: "2026-11-03T12:00:00Z",
+    },
+  },
   rating: null,
 };
 const added: Ticket = { ...ticket, number: 1043, subject: "Till is frozen", status: "New", assignee: null };
@@ -74,7 +82,7 @@ const lastListRequest = () =>
 test("shows each ticket and the counts by status", async () => {
   renderPage();
   const row = (await screen.findByText("Booking page is down")).closest("tr")!;
-  for (const text of ["#1042", "Harbor & Pine", "Sam Carter", "Urgent", "Open", "Rosa Lindgren"]) {
+  for (const text of ["#1042", "Harbor & Pine", "Sam Carter", "Urgent", "Open", "Breached", "Met", "Rosa Lindgren"]) {
     expect(within(row).getByText(text)).toBeInTheDocument();
   }
   expect(screen.getByRole("button", { name: "10 All tickets" })).toHaveAttribute("aria-pressed", "true");
@@ -109,6 +117,17 @@ test("keeps the search and filters in the address and sends them to the API", as
   await user.click(screen.getByRole("button", { name: /Open/ }));
   expect(Object.fromEntries(address())).toEqual({ search: "pine booking", assignee: "3", status: "Open" });
   await waitFor(() => expect(lastListRequest()).toBe(`/api/tickets?${address()}`));
+});
+
+test("filters to breached tickets, and back", async () => {
+  const user = renderPage();
+  const toggle = screen.getByRole("button", { name: "Breached" });
+  await user.click(toggle);
+  expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await waitFor(() => expect(lastListRequest()).toBe("/api/tickets?breached=true"));
+  await user.click(toggle);
+  expect(toggle).toHaveAttribute("aria-pressed", "false");
+  expect(address().size).toBe(0);
 });
 
 test("starts from the filters in the address, and clears them", async () => {

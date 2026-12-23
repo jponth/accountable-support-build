@@ -1,8 +1,39 @@
 .filters {
   display: grid;
-  grid-template-columns: minmax(220px, 1fr) 150px 200px 180px auto;
+  grid-template-columns: minmax(190px, 1fr) 150px 190px 170px auto auto;
   gap: 10px;
   padding: 16px;
+}
+
+.breached {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: 1px solid #b9c8cd;
+  border-radius: 10px;
+  background: white;
+  font-weight: 550;
+}
+
+.breached:hover {
+  border-color: #8fa6ae;
+}
+
+.breached[aria-pressed="true"] {
+  border-color: var(--midnight);
+  background: var(--midnight);
+  color: white;
+}
+
+@media (max-width: 1279px) {
+  .filters {
+    grid-template-columns: repeat(3, 1fr) auto auto;
+  }
+
+  .search {
+    grid-column: 1 / -1;
+  }
 }
 
 .search {

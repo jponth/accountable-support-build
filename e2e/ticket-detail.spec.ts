@@ -5,8 +5,7 @@ test("answers and solves a ticket, and it's all still there after a refresh", as
   const row = page.locator("tbody tr").first();
   const subject = await row.getByRole("link").innerText();
   // Anywhere on the row opens the ticket.
-  const status = (await row.getByText("New", { exact: true }).boundingBox())!;
-  await page.mouse.click(status.x + 5, status.y + 5);
+  await row.getByText("New", { exact: true }).click();
   await expect(page.getByRole("heading", { name: subject })).toBeVisible();
 
   const conversation = page.getByRole("region", { name: "Conversation" });

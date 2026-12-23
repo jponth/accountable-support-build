@@ -21,6 +21,10 @@ const ticket = {
   created_at: at,
   first_answered_at: null,
   solved_at: null,
+  sla: {
+    first_reply: { close_at: "2026-11-03T10:18:00Z", due_at: "2026-11-03T10:30:00Z", stopped_at: null },
+    solve: { close_at: "2026-11-03T12:42:00Z", due_at: "2026-11-03T13:30:00Z", stopped_at: null },
+  },
   rating: null,
   contact_job_title: "Owner",
   contact_email: "sam.carter@harborandpine.example",
@@ -96,6 +100,12 @@ test("shows the conversation in order, and who it's about", async () => {
   expect(entries[5]).toHaveTextContent("Internal note");
   expect(screen.getByText("Owner, Harbor & Pine")).toBeInTheDocument();
   expect(document.title).toBe("#1042 Booking page is down | Accountable Support");
+});
+
+test("opens from anywhere on a row", async () => {
+  const user = renderApp("/");
+  await user.click(await screen.findByText("Harbor & Pine", { selector: "td" }));
+  expect(await screen.findByRole("region", { name: "Conversation" })).toBeInTheDocument();
 });
 
 test("opens from the list and goes back to the same view", async () => {
