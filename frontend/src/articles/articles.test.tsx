@@ -37,6 +37,10 @@ const wifiWithTickets: ArticleWithTickets = {
       first_answered_at: null,
       solved_at: null,
       rating: null,
+      sla: {
+        first_reply: { close_at: "2026-11-04T09:00:00Z", due_at: "2026-11-04T10:00:00Z", stopped_at: null },
+        solve: { close_at: "2026-11-04T09:00:00Z", due_at: "2026-11-04T10:00:00Z", stopped_at: null },
+      },
     },
   ],
 };
