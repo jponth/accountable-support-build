@@ -8,6 +8,15 @@ export type Status = (typeof statuses)[number];
 export const priorities = ["Low", "Normal", "High", "Urgent"] as const;
 export type Priority = (typeof priorities)[number];
 
+/** One of a ticket's two SLA clocks. */
+export interface Target {
+  /** From this time until it's due, the ticket is close to the target. */
+  close_at: string;
+  due_at: string;
+  /** When the clock stopped, or null while it's still running. */
+  stopped_at: string | null;
+}
+
 export interface Ticket {
   number: number;
   subject: string;
@@ -19,6 +28,7 @@ export interface Ticket {
   created_at: string;
   first_answered_at: string | null;
   solved_at: string | null;
+  sla: { first_reply: Target; solve: Target };
   rating: Rating | null;
 }
 
@@ -43,6 +53,8 @@ export function useTickets(query: string) {
     queryFn: ({ signal }) => api<TicketList>(`/tickets?${query}`, { signal }),
     // Keep showing the last list while the next one loads, so the page doesn't flicker.
     placeholderData: keepPreviousData,
+    // Tickets breach their targets as time passes, which changes what a filter finds.
+    refetchInterval: 60_000,
   });
 }
 

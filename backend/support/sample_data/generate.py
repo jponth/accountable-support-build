@@ -27,17 +27,10 @@ from support.schema import (
     ticket_articles,
     tickets,
 )
+from support.sla import TARGET_HOURS
 
 FIRST_NUMBER = 1001
 HISTORY_DAYS = 90
-
-# Hours to the first reply and to solving the ticket, from docs/intent.md.
-TARGET_HOURS: dict[Priority, tuple[float, float]] = {
-    "Urgent": (1, 4),
-    "High": (4, 24),
-    "Normal": (8, 72),
-    "Low": (24, 168),
-}
 
 # The tickets still being worked on: status, priority and age in hours. Some are close to
 # a target and some are past one. Every other ticket is solved.

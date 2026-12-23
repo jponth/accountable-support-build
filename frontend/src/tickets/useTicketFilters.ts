@@ -1,6 +1,6 @@
 import { useSearchParams } from "react-router";
 
-const filterNames = ["search", "status", "priority", "organization_id", "assignee"] as const;
+const filterNames = ["search", "status", "priority", "organization_id", "assignee", "breached"] as const;
 export type FilterName = (typeof filterNames)[number];
 
 export type SortColumn =
@@ -9,6 +9,8 @@ export type SortColumn =
   | "customer"
   | "priority"
   | "status"
+  | "first_reply"
+  | "solve"
   | "assignee"
   | "rating"
   | "created_at";

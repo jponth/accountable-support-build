@@ -5,7 +5,7 @@ from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, StringConstraints
-from sqlalchemy import ColumnElement, Select, case, func, or_, select
+from sqlalchemy import ColumnElement, Select, case, func, not_, or_, select
 
 from support.api import Database
 from support.database import fold
@@ -21,11 +21,27 @@ from support.schema import (
     team_members,
     tickets,
 )
+from support.sla import (
+    Sla,
+    first_reply_running_due,
+    is_breached,
+    solve_running_due,
+    to_sla,
+)
 
 router = APIRouter(prefix="/api/tickets", tags=["tickets"])
 
 SortColumn = Literal[
-    "number", "subject", "customer", "priority", "status", "assignee", "rating", "created_at"
+    "number",
+    "subject",
+    "customer",
+    "priority",
+    "status",
+    "first_reply",
+    "solve",
+    "assignee",
+    "rating",
+    "created_at",
 ]
 
 
@@ -60,6 +76,7 @@ class Ticket(BaseModel):
     created_at: datetime
     first_answered_at: datetime | None
     solved_at: datetime | None
+    sla: Sla
     rating: TicketRating | None
 
 
@@ -75,6 +92,8 @@ class TicketFilters(BaseModel):
     priority: Priority | None = None
     organization_id: int | None = None
     assignee: int | Literal["unassigned"] | None = None
+    # Past the target for the first reply or for solving it, including solved tickets.
+    breached: bool | None = None
     sort: SortColumn = "created_at"
     direction: Literal["asc", "desc"] = "desc"
 
@@ -128,6 +147,7 @@ def to_ticket(row: Any) -> Ticket:
         created_at=row.created_at,
         first_answered_at=row.first_answered_at,
         solved_at=row.solved_at,
+        sla=to_sla(row.priority, row.created_at, row.first_answered_at, row.solved_at),
         rating=(
             None
             if row.rating_score is None
@@ -157,6 +177,9 @@ def _conditions(filters: TicketFilters) -> list[ColumnElement[bool]]:
         conditions.append(tickets.c.assignee_id.is_(None))
     elif filters.assignee is not None:
         conditions.append(tickets.c.assignee_id == filters.assignee)
+    if filters.breached is not None:
+        breached = is_breached(datetime.now(UTC))
+        conditions.append(breached if filters.breached else not_(breached))
     return conditions
 
 
@@ -170,6 +193,9 @@ SORT_KEYS: dict[SortColumn, tuple[ColumnElement[Any], ...]] = {
     "customer": (func.fold(organizations.c.name), func.fold(contacts.c.name)),
     "priority": (_rank(tickets.c.priority, PRIORITIES),),
     "status": (_rank(tickets.c.status, STATUSES),),
+    # By the time left. Clocks that have stopped go last in both directions.
+    "first_reply": (first_reply_running_due,),
+    "solve": (solve_running_due,),
     "assignee": (func.fold(team_members.c.name),),
     "rating": (ratings.c.score,),
     "created_at": (tickets.c.created_at,),

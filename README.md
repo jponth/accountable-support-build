@@ -22,6 +22,7 @@ The first run takes a minute or two while it fetches what it needs. When it says
 ### What it does so far
 
 - **Tickets**, the landing page, lists every ticket. Search subjects and customers, filter by status, priority, organization and assignee, and click a column heading to sort. The page's address remembers your view. Solved tickets show the customer's rating and comment.
+- **SLA targets** show the time left for the first reply and for solving each ticket, by its priority. A ticket in the last fifth of its time is marked, and one past a target is flagged as breached. **Breached** in the filters lists only those.
 - **New ticket** adds a ticket on behalf of a customer who emailed or phoned.
 - **Knowledge base** lists the help articles by category. Search titles, categories and text, open an article to read it and see the tickets linked to it, and write new articles or edit the ones there.
 - **Dashboard** charts the past 14 weeks: tickets raised and solved each week, the median time to first reply and to solve by priority, tickets past a target, and the satisfaction score. Every chart can be shown as a table.

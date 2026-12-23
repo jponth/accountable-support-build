@@ -11,7 +11,6 @@ from sqlalchemy import Connection, Table, select
 
 from support import sample_data
 from support.database import connect
-from support.sample_data.generate import TARGET_HOURS
 from support.schema import (
     PRIORITIES,
     STATUSES,
@@ -24,6 +23,7 @@ from support.schema import (
     ticket_articles,
     tickets,
 )
+from support.sla import TARGET_HOURS
 
 # Early in the year and in the day, when mistakes with dates are most likely to show.
 NOW = datetime(2027, 1, 1, 0, 30, tzinfo=UTC)
