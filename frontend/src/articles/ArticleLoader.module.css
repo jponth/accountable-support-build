@@ -1,0 +1,12 @@
+.message {
+  margin: 0;
+  padding: 56px 24px 64px;
+  border-radius: 16px;
+  background: var(--panel);
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.message p {
+  margin: 0 0 16px;
+}
