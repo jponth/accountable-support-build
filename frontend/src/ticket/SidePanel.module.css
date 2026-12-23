@@ -51,3 +51,13 @@
   font-size: 12.5px;
   text-align: right;
 }
+
+.quote {
+  margin: 0;
+  font-family: var(--font-accent);
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
