@@ -4,6 +4,8 @@ test("opens on the ticket list with sample data", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle("Tickets | Accountable Support");
   await expect(page.getByRole("heading", { name: "Tickets" })).toBeVisible();
+  // Counting doesn't wait for the tickets to load, so wait for the first one.
+  await expect(page.locator("tbody tr").first()).toBeVisible();
   expect(await page.locator("tbody tr").count()).toBeGreaterThan(100);
 });
 

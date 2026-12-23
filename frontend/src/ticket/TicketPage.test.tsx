@@ -21,6 +21,7 @@ const ticket = {
   created_at: at,
   first_answered_at: null,
   solved_at: null,
+  rating: null,
   contact_job_title: "Owner",
   contact_email: "sam.carter@harborandpine.example",
   entries: [

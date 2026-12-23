@@ -1,0 +1,80 @@
+.form {
+  display: grid;
+  width: 100%;
+  gap: 22px;
+  text-align: left;
+}
+
+.form > button {
+  justify-self: center;
+}
+
+.scores {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.score {
+  position: relative;
+  display: grid;
+  padding: 12px 4px;
+  border-radius: 12px;
+  cursor: pointer;
+  justify-items: center;
+}
+
+.score:hover,
+.score:has(:checked) {
+  background: var(--page);
+}
+
+.score:has(:focus-visible) {
+  outline: 2px solid var(--cerulean);
+}
+
+.score input {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.on {
+  fill: var(--marigold);
+  stroke: var(--marigold);
+}
+
+.off {
+  fill: white;
+  stroke: #8fa6ae;
+  stroke-width: 1.5;
+}
+
+.value {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.label {
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.error {
+  margin: 0;
+  color: var(--raspberry-ink);
+}

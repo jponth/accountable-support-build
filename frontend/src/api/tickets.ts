@@ -1,5 +1,6 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, ApiError, patchJson, postJson } from "./client";
+import type { Rating } from "./satisfaction";
 
 export const statuses = ["New", "Open", "Waiting on customer", "Solved"] as const;
 export type Status = (typeof statuses)[number];
@@ -18,6 +19,7 @@ export interface Ticket {
   created_at: string;
   first_answered_at: string | null;
   solved_at: string | null;
+  rating: Rating | null;
 }
 
 export interface TicketList {
