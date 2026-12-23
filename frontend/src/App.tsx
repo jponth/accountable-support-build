@@ -2,6 +2,7 @@ import { Route, Routes } from "react-router";
 import { EditArticlePage, NewArticlePage } from "./articles/ArticleFormPage";
 import { ArticlePage } from "./articles/ArticlePage";
 import { ArticlesPage } from "./articles/ArticlesPage";
+import { DashboardPage } from "./dashboard/DashboardPage";
 import { Layout } from "./layout/Layout";
 import { NotFoundPage } from "./layout/NotFoundPage";
 import { SatisfactionPage } from "./satisfaction/SatisfactionPage";
@@ -18,6 +19,7 @@ export function App() {
         <Route path="articles/new" element={<NewArticlePage />} />
         <Route path="articles/:id" element={<ArticlePage />} />
         <Route path="articles/:id/edit" element={<EditArticlePage />} />
+        <Route path="dashboard" element={<DashboardPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
