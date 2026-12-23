@@ -193,6 +193,30 @@ test("shows the new choice while it's saved, and goes back if that fails", async
   expect(screen.getByLabelText("Status")).toHaveValue("Open");
 });
 
+test("a solved ticket links to the customer's rating page", async () => {
+  answerTicket = () => Response.json({ ...ticket, status: "Solved", solved_at: at });
+  renderApp();
+  const panel = within(await screen.findByRole("region", { name: "Customer rating" }));
+  expect(panel.getByText("Not rated yet")).toBeInTheDocument();
+  expect(panel.getByRole("link")).toHaveAttribute("href", "/satisfaction/1042");
+});
+
+test("shows the rating and comment, which a reopened ticket keeps without the link", async () => {
+  const rating = { score: 4, comment: "Quick answer" };
+  answerTicket = () => Response.json({ ...ticket, rating });
+  renderApp();
+  const panel = within(await screen.findByRole("region", { name: "Customer rating" }));
+  expect(panel.getByRole("img", { name: "Rated 4 out of 5" })).toBeInTheDocument();
+  expect(panel.getByText("“Quick answer”")).toBeInTheDocument();
+  expect(panel.queryByRole("link")).not.toBeInTheDocument();
+});
+
+test("has no rating panel before the ticket is solved", async () => {
+  renderApp();
+  await screen.findByRole("region", { name: "Conversation" });
+  expect(screen.queryByRole("region", { name: "Customer rating" })).not.toBeInTheDocument();
+});
+
 test("says when there's no such ticket", async () => {
   answerTicket = () => new Response("", { status: 404 });
   renderApp();
